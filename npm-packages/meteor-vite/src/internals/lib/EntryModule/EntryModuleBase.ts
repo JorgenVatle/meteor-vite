@@ -20,7 +20,7 @@ export abstract class EntryModuleBase {
         let path = module.path;
         
         // Importing a file directly (not a node module)
-        if (module.path.startsWith('.') || module.path.startsWith('/')) {
+        if (module.path.startsWith('.') || Path.isAbsolute(module.path)) {
             path = Path.relative(this.dirname, module.path);
         }
         
