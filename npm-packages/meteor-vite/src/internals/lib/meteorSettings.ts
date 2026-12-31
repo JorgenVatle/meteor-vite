@@ -51,10 +51,11 @@ export interface MeteorPackageSettings {
 const userSettings = Meteor.settings.packages?.vite || {}
 
 Meteor.settings.packages = Object.assign(
+    {},
+    Meteor.settings.packages,
     {
         'vite': Object.assign(meteorSettings, userSettings)
-    },
-    Meteor.settings.packages
+    }
 );
 
 declare module 'meteor/meteor' {
